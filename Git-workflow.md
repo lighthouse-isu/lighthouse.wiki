@@ -7,7 +7,7 @@ Keep in mind: **never commit on master, always branch first**
 1. Setup SSH keys with your machine and github. Their docs explain better than I can.
 2. Navigate to your desired directory
 3. `$ git clone git@github.com:ngmiller/docker-manager.git`
-4. You should now have a `workiva-docker` directory!
+4. You should now have a `docker-manager` directory!
 
 ### Getting updates
 
