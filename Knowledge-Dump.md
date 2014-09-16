@@ -7,5 +7,7 @@ Please post useful documentation/conceptual links you find here! Hopefully we ca
 [Docker Tutorial](https://www.docker.com/tryit/)
 
 ### Go
+[A tour of go](http://tour.golang.org/#1)
 
-### Javascript
+### JavaScript
+Obligatory talk from [Doug Crockford](http://www.youtube.com/watch?v=hQVTIJBZook) about JavaScript.
