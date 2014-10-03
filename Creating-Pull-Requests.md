@@ -1,0 +1,2 @@
+# Creating Pull Requests
+When creating a pull request, there will soon be a system that automatically updates the location of the Trello card! All you need to do is paste the URL to the Trello card in the pull request. Make sure this is the first line of the pull request, and nothing else is on the first line.
