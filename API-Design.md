@@ -19,6 +19,8 @@ From the discussions we've been having and the architecture we have settled upon
 Where the HTTP verbs used in our requests would have a one-to-one correspondence to those listed in the Docker Remote API documentation. So, for example, here's what a container create request may look like:
 
 ```
+POST /api/v0/containers/create
+
 {
     "host": "mock.gce.com",
     "payload": {
