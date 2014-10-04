@@ -62,6 +62,8 @@ There could also be some meta-codes we return in the event of a bad host name or
 At the code jam on 10/3, we discussed the notion of "instance discovery" that would occur during the front-end startup. This area definitely needs a bit of research and discovery, but it seems like a good place to start in terms of needed information is an API like the following:
 
 ```
+GET /api/v0/instances
+
 {
     "gce": [
         {
