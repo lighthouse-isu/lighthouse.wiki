@@ -24,11 +24,9 @@ These endpoints forward a request to a Docker instance. Note that:
 * The `payload` JSON field is exactly the HTTP request body which is sent to the Docker instance.
 
 See the [Docker API](http://docs.docker.com/reference/api/docker_remote_api_v1.14/) for a full list of Docker endpoints.
-***
 ```
 GET /{hostAlias}/d/{dockerEndpoint} HTTP/1.1
 ```
-***
 ```
 POST /{hostAlias}/d/{dockerEndpoint} HTTP/1.1
 Content-Type: application/json
@@ -37,7 +35,6 @@ Content-Type: application/json
     "payload": <Docker Request Body>
 }
 ```
-***
 ```
 PUT /{hostAlias}/d/{dockerEndpoint} HTTP/1.1
 Content-Type: application/json
@@ -46,11 +43,9 @@ Content-Type: application/json
     "payload": <Docker Request Body>
 }
 ```
-***
 ```
 DELETE /{hostAlias}/d/{dockerEndpoint} HTTP/1.1
 ```
-***
 ###Responses:
 The server will return one of two categories of responses:
 * Status code in the 200 range – these are success responses and return exactly the Docker response.
@@ -153,7 +148,6 @@ Content-Type: application/json
 
 ##<a name="AUTH"></a>Authentication API
 ###<a name="AUTH_ENDPOINTS"></a>Exposed endpoints
-***
 ```
 POST /login HTTP/1.1
 Content-Type: application/json
@@ -163,11 +157,9 @@ Content-Type: application/json
     "Password":<Password>
 }
 ```
-***
 ```
 GET /logout HTTP/1.1
 ```
-***
 ###<a name="AUTH_EXAMPLES"></a>Examples:
 
 **Successfully log into the application:**
@@ -219,19 +211,15 @@ Content-Type: application/json
 
 ##<a name="GCE"></a>GCE VM Discovery
 ###<a name="GCE_ENDPOINTS"></a>Exposed endpoints
-***
 ```
 GET /plugins/gce/vms HTTP/1.1
 ```
-***
 ```
 GET /plugins/gce/vms/find HTTP/1.1
 ```
-***
 ```
 GET /plugins/gce/authorize HTTP/1.1
 ```
-***
 
 ##<a name="GCE_EXAMPLES"></a>Examples
 
