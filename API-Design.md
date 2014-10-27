@@ -3,10 +3,19 @@
 **Contents:**
 
 1. [Docker Control API](#DOCKER)
+    1. [Exposed endpoints](#DOCKER_ENDPOINTS)
+    2. [Examples](#DOCKER_EXAMPLES)
 2. [Authentication API](#AUTH)
+    1. [Exposed endpoints](#AUTH_ENDPOINTS)
+    2. [Examples](#AUTH_EXAMPLES)
+3. [GCE VM Discorvery API](#GCE)
+    1. [Exposed endpoints](#GCE_ENDPOINTS)
+    2. [Examples](#GCE_EXAMPLES)
+4. [Postgres APIs](#POSTGRES)
+    1. [History](#POSTGRES_HISTORY)
 
 ##<a name="DOCKER"></a>Docker Control API
-### Exposed endpoints
+###<a name="DOCKER_ENDPOINTS"></a>Exposed endpoints
 **Note:** Prepend all endpoints with `/api/v0.1`
 
 These endpoints forward a request to a Docker instance. Note that:
@@ -49,7 +58,7 @@ The server will return one of two categories of responses:
   + `error`: The source of the error. For example: `docker`, `control`, `postgres`, etc.
   + `message`: An explanation of the error.
 
-###Examples:
+###<a name="DOCKER_EXAMPLES"></a>Examples:
 
 **A successful GET request**:
 
@@ -141,8 +150,9 @@ Content-Type: application/json
 }
 ```
 [[TOP](#TOP)]
+
 ##<a name="AUTH"></a>Authentication API
-###Exposed endpoints
+###<a name="AUTH_ENDPOINTS"></a>Exposed endpoints
 ***
 ```
 POST /login HTTP/1.1
@@ -158,7 +168,7 @@ Content-Type: application/json
 GET /logout HTTP/1.1
 ```
 ***
-###Examples:
+###<a name="AUTH_EXAMPLES"></a>Examples:
 
 **Successfully log into the application:**
 ```
@@ -204,5 +214,98 @@ Response:
 ```
 HTTP/1.1 200 OK
 Content-Type: application/json
+```
+[[TOP](#TOP)]
+
+##<a name="GCE"></a>GCE VM Discovery
+###<a name="GCE_ENDPOINTS"></a>Exposed endpoints
+***
+```
+GET /plugins/gce/vms HTTP/1.1
+```
+***
+```
+GET /plugins/gce/vms/find HTTP/1.1
+```
+***
+```
+GET /plugins/gce/authorize HTTP/1.1
+```
+***
+
+##<a name="GCE_EXAMPLES"></a>Examples
+
+**List VM instances**
+
+Request:
+```
+GET /plugins/gce/vms HTTP/1.1
+```
+Response:
+```
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+[
+    {
+        "Name":"My Project Name",
+        "Address":"example.gce.com",
+        "CanAccessDocker":"true"
+    }
+]
+```
+
+**Repopulate VM list**
+
+Request:
+```
+GET /plugins/gce/vms/find HTTP/1.1
+```
+Response:
+```
+HTTP/1.1 302 Found
+Content-Type: text/html
+
+<a href=”/plugins/gce/vms”>Found</a>.
+```
+
+**Authorize new GCE VM**
+
+Request:
+```
+GET /plugins/gce/authorize HTTP/1.1
+```
+Response:
+```
+HTTP/1.1 302 Found
+Content-Type: text/html
+
+<a href=[Google Authorization Page]>Found</a>.
+```
+[[TOP](#TOP)]
+
+##<a name="POSTGRES"></a>Postgres APIs
+###<a name="POSTGRES_HISTORY"></a>History
+
+**Example request and response**
+
+Request:
+```
+GET /a_valid_host/history/my_image HTTP/1.1
+```
+Response:
+```
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+    "History": [
+        {
+            "CreateTime":"10-25-2014 11:53",
+            "Name":"MyContainer",
+            "Payload":<Docker Create Body>
+        }
+    ] 
+}
 ```
 [[TOP](#TOP)]
