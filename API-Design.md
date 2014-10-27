@@ -1,7 +1,12 @@
-#Lighthouse Remote API v0.1
+#<a name="TOP"></a>Lighthouse Remote API v0.1
 
-##Docker Control API
-### Docker requests
+**Contents:**
+
+1. [Docker Control API](#DOCKER)
+2. [Authentication API](#AUTH)
+
+##<a name="DOCKER"></a>Docker Control API
+### Exposed endpoints
 **Note:** Prepend all endpoints with `/api/v0.1`
 
 These endpoints forward a request to a Docker instance. Note that:
@@ -37,14 +42,14 @@ Content-Type: application/json
 DELETE /{hostAlias}/d/{dockerEndpoint} HTTP/1.1
 ```
 ***
-###Docker responses:
+###Responses:
 The server will return one of two categories of responses:
 * Status code in the 200 range – these are success responses and return exactly the Docker response.
 * Status code in the 300-500 range – these are error responses and return a JSON error message:
   + `error`: The source of the error. For example: `docker`, `control`, `postgres`, etc.
   + `message`: An explanation of the error.
 
-###Examples
+###Examples:
 
 **A successful GET request**:
 
@@ -135,3 +140,69 @@ Content-Type: application/json
     "message":"Database lookup failed"
 }
 ```
+[[TOP](#TOP)]
+##<a name="AUTH"></a>Authentication API
+###Exposed endpoints
+***
+```
+POST /login HTTP/1.1
+Content-Type: application/json
+
+{
+    "Email":<Email>,
+    "Password":<Password>
+}
+```
+***
+```
+GET /logout HTTP/1.1
+```
+***
+###Examples:
+
+**Successfully log into the application:**
+```
+POST /login HTTP/1.1
+
+{
+    "Email":"my_email@example.com",
+    "Password":"correct_password"
+}
+```
+Response:
+```
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+true
+```
+**Log in failure due to bad account information:**
+
+Request:
+```
+POST /login HTTP/1.1
+
+{
+    "Email":"my_email@example.com",
+    "Password":"wrong_password"
+}
+```
+Response:
+```
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+false
+```
+**Log out of the application:**
+
+Request:
+```
+GET /logout HTTP/1.1
+```
+Response:
+```
+HTTP/1.1 200 OK
+Content-Type: application/json
+```
+[[TOP](#TOP)]
