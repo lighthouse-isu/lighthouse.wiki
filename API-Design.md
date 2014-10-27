@@ -301,7 +301,7 @@ Content-Type: application/json
 {
     "History": [
         {
-            "CreateTime":"10-25-2014 11:53",
+            "CreateTime":"1414433366",
             "Name":"MyContainer",
             "Payload":<Docker Create Body>
         }
