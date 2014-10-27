@@ -1,85 +1,137 @@
-**Reference**: Docker Remote API [documentation](http://docs.docker.com/reference/api/docker_remote_api_v1.14/)
+#Lighthouse Remote API v0.1
 
-I wasn't sure of the best way to display my intentions with the apiary syntax, so I'm just putting the initial thoughts down here. We can certainly transfer it over later.
+##Docker Control API
+### Docker requests
+**Note:** Prepend all endpoints with `/api/v0.1`
 
-### Definitions
-* `docker host` The server holding and running the docker containers currently deployed.
+These endpoints forward a request to a Docker instance. Note that:
+* The `hostAlias` parameter serves as a lookup to the instance’s address.
+* The `dockerEndpoint` parameter is exactly the request which is sent to the Docker instance.
+* The `payload` JSON field is exactly the HTTP request body which is sent to the Docker instance.
 
-## Wrapper
-
-From the discussions we've been having and the architecture we have settled upon, it seems like at it's core, our application handles the interface between multiple docker hosts and the client/user wishing to manage those hosts. For the sake of simplicity, the API could be a simple wrapper around the already defined Docker Remote API calls one may want to make. With that, I see the general form of a call in our app being something of the form:
-
+See the [Docker API](http://docs.docker.com/reference/api/docker_remote_api_v1.14/) for a full list of Docker endpoints.
+***
 ```
-{
-   'host': 'mock.gce.com',
-   'payload': { // docker request // }
-}
+GET /{hostAlias}/d/{dockerEndpoint} HTTP/1.1
 ```
-
-Where the HTTP verbs used in our requests would have a one-to-one correspondence to those listed in the Docker Remote API documentation. So, for example, here's what a container create request may look like:
-
+***
 ```
-POST /api/v0/containers/create
+POST /{hostAlias}/d/{dockerEndpoint} HTTP/1.1
+Content-Type: application/json
 
 {
-    "host": "mock.gce.com",
-    "payload": {
-         "Hostname":"",
-         "Domainname": "",
-         "User":"",
-         "Memory":0,
-         "MemorySwap":0,
-         "CpuShares": 512,
-         "Cpuset": "0,1",
-         "AttachStdin":false,
-         "AttachStdout":true,
-         "AttachStderr":true,
-         "PortSpecs":null,
-         "Tty":false,
-         "OpenStdin":false,
-         "StdinOnce":false,
-         "Env":null,
-         "Cmd":[
-                 "date"
-         ],
-         "Image":"base",
-         "Volumes":{
-                 "/tmp": {}
-         },
-         "WorkingDir":"",
-         "NetworkDisabled": false,
-         "ExposedPorts":{
-                 "22/tcp": {}
-         },
-         "RestartPolicy": { "Name": "always" }
-    }
+    "payload": <Docker Request Body>
 }
 ```
-There could also be some meta-codes we return in the event of a bad host name or something of the sort. This request structure also leaves plenty of room for additional meta-information we may need to pass-along in the future.
-
-## Instance Discovery
-
-At the code jam on 10/3, we discussed the notion of "instance discovery" that would occur during the front-end startup. This area definitely needs a bit of research and discovery, but it seems like a good place to start in terms of needed information is an API like the following:
-
+***
 ```
-GET /api/v0/instances
+PUT /{hostAlias}/d/{dockerEndpoint} HTTP/1.1
+Content-Type: application/json
 
 {
-    "gce": [
-        {
-            "host": "mock1.gce.com",
-            "status": "up",
-            "containers": 3
-        },
-        {
-            "host": "mock2.gce.com",
-            "status": "down", // no other information present since host is down
-        }
-    ],
-    "aws": [
-        ... (as above)
-    ],
-    "someOtherProvider": [ ... ]
+    "payload": <Docker Request Body>
 }
 ```
-Once the high level overview is presented to the client, we can pull out the needed host addresses for further querying via the wrapper API above.
+***
+```
+DELETE /{hostAlias}/d/{dockerEndpoint} HTTP/1.1
+```
+***
+###Docker responses:
+The server will return one of two categories of responses:
+* Status code in the 200 range – these are success responses and return exactly the Docker response.
+* Status code in the 300-500 range – these are error responses and return a JSON error message:
+  + `error`: The source of the error. For example: `docker`, `control`, `postgres`, etc.
+  + `message`: An explanation of the error.
+
+###Examples
+
+**A successful GET request**:
+
+Request:
+```
+GET /a_valid_host/d/version HTTP/1.1
+```
+Response:
+```
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ 
+    "ApiVersion":"1.12",
+    "Arch":"amd64",
+    "GitCommit":"990021a",
+    "GoVersion":"go1.2.1",
+    "KernelVersion":"3.13.0-37-generic",
+    "Os":"linux",
+    "Version":"1.0.1"
+}
+```
+**A successful POST request**
+
+Request:
+```
+POST /a_valid_host/d/containers/create HTTP/1.1
+
+{
+    "payload": <Docker Create Body>
+}
+```
+Response:
+```
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{ 
+    "Id":"e90e34656806",
+    "Warnings":[]
+}
+```
+**A failed request to an invalid Docker endpoint**
+
+Request:
+```
+GET /valid_host/d/bad_endpoint HTTP/1.1
+```
+Response:
+```
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+
+{ 
+    "error":"docker",
+    "message":"404 Not Found"
+}
+```
+**A failed request to an invalid host**
+
+Request:
+```
+GET /bad_host/d/valid_endpoint HTTP/1.1
+```
+Response:
+```
+HTTP/1.1 500 Internal Server Error
+Content-Type: application/json
+
+{ 
+    "error":"control",
+    "message":"GET request failed"
+}
+```
+**A failed request to a valid endpoint with a server error**
+
+Request:
+```
+GET /valid_host/d/valid_endpoint HTTP/1.1
+```
+Response:
+```
+HTTP/1.1 500 Internal Server Error
+Content-Type: application/json
+
+{ 
+    "error":"postgres",
+    "message":"Database lookup failed"
+}
+```
