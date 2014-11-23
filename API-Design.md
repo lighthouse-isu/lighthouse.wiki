@@ -37,7 +37,7 @@ POST /{HostAlias}/d/{DockerEndpoint} HTTP/1.1
 Content-Type: application/json
 
 {
-    "Payload": <Docker Request Body>
+    "Payload": "<Docker Request Body>"
 }
 ```
 ```json
@@ -45,7 +45,7 @@ PUT /{HostAlias}/d/{DockerEndpoint} HTTP/1.1
 Content-Type: application/json
 
 {
-    "Payload": <Docker Request Body>
+    "Payload": "<Docker Request Body>"
 }
 ```
 ```json
@@ -88,7 +88,7 @@ Request:
 POST /a_valid_host/d/containers/create HTTP/1.1
 
 {
-    "Payload": <Docker Create Body>
+    "Payload": "<Docker Create Body>"
 }
 ```
 Response:
@@ -158,8 +158,8 @@ POST /login HTTP/1.1
 Content-Type: application/json
 
 {
-    "Email":<Email>,
-    "Password":<Password>
+    "Email":"<Email>",
+    "Password":"<Password>"
 }
 ```
 ```json
@@ -225,7 +225,7 @@ GET /users/permissions/vms
 
 Request:
 ```json
-GET /users/permissions/vms
+GET /users/permissions/vms HTTP/1.1
 ```
 Response:
 ```json
@@ -280,7 +280,7 @@ Request:
 GET /plugins/gce/vms/find HTTP/1.1
 ```
 Response:
-```json
+```html
 HTTP/1.1 302 Found
 Content-Type: text/html
 
@@ -294,7 +294,7 @@ Request:
 GET /plugins/gce/authorize HTTP/1.1
 ```
 Response:
-```json
+```html
 HTTP/1.1 302 Found
 Content-Type: text/html
 
