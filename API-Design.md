@@ -8,11 +8,14 @@
 2. [Authentication](#AUTH)
     1. [Exposed endpoints](#AUTH_ENDPOINTS)
     2. [Examples](#AUTH_EXAMPLES)
-3. [VMs](#VM)
+3. [Users and Permissions](#USERS)
+    1. [Exposed endpoints](#USERS_ENDPOINTS)
+    2. [Examples](#USERS_EXAMPLES)
+4. [VMs](#VM)
     1. [GCE](#GCE)
         1. [Exposed endpoints](#GCE_ENDPOINTS)
         2. [Examples](#GCE_EXAMPLES)
-4. [Postgres](#POSTGRES)
+5. [Postgres](#POSTGRES)
     1. [History](#POSTGRES_HISTORY)
 
 ##<a name="DOCKER"></a>Docker Control API
@@ -209,6 +212,24 @@ HTTP/1.1 200 OK
 Content-Type: application/json
 ```
 [[TOP](#TOP)]
+
+##<a name="USERS"></a>Users and Permissions
+###<a name="USERS_ENDPOINTS"></a>Exposed endpoints
+```
+GET /users/permissions/vms
+```
+
+###<a name="USERS_EXAMPLES"></a>Examples
+**List VMs user is allowed to control (must be logged in)**
+
+Request:
+```
+GET /users/permissions/vms
+```
+Response:
+```
+["172.72.12.1/v1.12"]
+```
 
 ##<a name="VM"></a>VMs
 
