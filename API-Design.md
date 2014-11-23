@@ -2,16 +2,17 @@
 
 **Contents:**
 
-1. [Docker Control API](#DOCKER)
+1. [Docker Control](#DOCKER)
     1. [Exposed endpoints](#DOCKER_ENDPOINTS)
     2. [Examples](#DOCKER_EXAMPLES)
-2. [Authentication API](#AUTH)
+2. [Authentication](#AUTH)
     1. [Exposed endpoints](#AUTH_ENDPOINTS)
     2. [Examples](#AUTH_EXAMPLES)
-3. [GCE VM Discorvery API](#GCE)
-    1. [Exposed endpoints](#GCE_ENDPOINTS)
-    2. [Examples](#GCE_EXAMPLES)
-4. [Postgres APIs](#POSTGRES)
+3. [VMs](#VM)
+    1. [GCE](#GCE)
+        1. [Exposed endpoints](#GCE_ENDPOINTS)
+        2. [Examples](#GCE_EXAMPLES)
+4. [Postgres](#POSTGRES)
     1. [History](#POSTGRES_HISTORY)
 
 ##<a name="DOCKER"></a>Docker Control API
@@ -209,7 +210,9 @@ Content-Type: application/json
 ```
 [[TOP](#TOP)]
 
-##<a name="GCE"></a>GCE VM Discovery
+##<a name="VMs"></a>VMs
+
+##<a name="GCE"></a>GCE
 ###<a name="GCE_ENDPOINTS"></a>Exposed endpoints
 ```
 GET /plugins/gce/vms HTTP/1.1
