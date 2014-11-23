@@ -210,7 +210,7 @@ Content-Type: application/json
 ```
 [[TOP](#TOP)]
 
-##<a name="VMs"></a>VMs
+##<a name="VM"></a>VMs
 
 ##<a name="GCE"></a>GCE
 ###<a name="GCE_ENDPOINTS"></a>Exposed endpoints
