@@ -321,7 +321,7 @@ Content-Type: application/json
         {
             "CreateTime":"1414433366",
             "Name":"MyContainer",
-            "Payload":<Docker Create Body>
+            "Payload":"<Docker Create Body>"
         }
     ] 
 }
