@@ -32,7 +32,7 @@ See the [Docker API](http://docs.docker.com/reference/api/docker_remote_api_v1.1
 ```json
 GET /{HostAlias}/d/{DockerEndpoint} HTTP/1.1
 ```
-```json
+```http
 POST /{HostAlias}/d/{DockerEndpoint} HTTP/1.1
 Content-Type: application/json
 
