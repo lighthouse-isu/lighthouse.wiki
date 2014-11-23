@@ -1,5 +1,7 @@
 #<a name="TOP"></a>Lighthouse Remote API v0.1
 
+**Note:** Prepend all endpoints with `/api/v0.1`
+
 **Contents:**
 
 1. [Docker Control](#DOCKER)
@@ -20,35 +22,34 @@
 
 ##<a name="DOCKER"></a>Docker Control API
 ###<a name="DOCKER_ENDPOINTS"></a>Exposed endpoints
-**Note:** Prepend all endpoints with `/api/v0.1`
 
 These endpoints forward a request to a Docker instance. Note that:
-* The `hostAlias` parameter serves as a lookup to the instance’s address.
-* The `dockerEndpoint` parameter is exactly the request which is sent to the Docker instance.
-* The `payload` JSON field is exactly the HTTP request body which is sent to the Docker instance.
+* The `HostAlias` parameter serves as a lookup to the instance’s address.
+* The `DockerEndpoint` parameter is exactly the request which is sent to the Docker instance.
+* The `Payload` JSON field is exactly the HTTP request body which is sent to the Docker instance.
 
 See the [Docker API](http://docs.docker.com/reference/api/docker_remote_api_v1.14/) for a full list of Docker endpoints.
 ```
-GET /{hostAlias}/d/{dockerEndpoint} HTTP/1.1
+GET /{HostAlias}/d/{DockerEndpoint} HTTP/1.1
 ```
 ```
-POST /{hostAlias}/d/{dockerEndpoint} HTTP/1.1
+POST /{HostAlias}/d/{DockerEndpoint} HTTP/1.1
 Content-Type: application/json
 
 {
-    "payload": <Docker Request Body>
+    "Payload": <Docker Request Body>
 }
 ```
 ```
-PUT /{hostAlias}/d/{dockerEndpoint} HTTP/1.1
+PUT /{HostAlias}/d/{DockerEndpoint} HTTP/1.1
 Content-Type: application/json
 
 {
-    "payload": <Docker Request Body>
+    "Payload": <Docker Request Body>
 }
 ```
 ```
-DELETE /{hostAlias}/d/{dockerEndpoint} HTTP/1.1
+DELETE /{HostAlias}/d/{DockerEndpoint} HTTP/1.1
 ```
 ###Responses:
 The server will return one of two categories of responses:
@@ -66,7 +67,7 @@ Request:
 GET /a_valid_host/d/version HTTP/1.1
 ```
 Response:
-```
+```json
 HTTP/1.1 200 OK
 Content-Type: application/json
 
@@ -87,7 +88,7 @@ Request:
 POST /a_valid_host/d/containers/create HTTP/1.1
 
 {
-    "payload": <Docker Create Body>
+    "Payload": <Docker Create Body>
 }
 ```
 Response:
@@ -112,8 +113,8 @@ HTTP/1.1 404 Not Found
 Content-Type: application/json
 
 { 
-    "error":"docker",
-    "message":"404 Not Found"
+    "Error":"docker",
+    "Message":"404 Not Found"
 }
 ```
 **A failed request to an invalid host**
@@ -128,8 +129,8 @@ HTTP/1.1 500 Internal Server Error
 Content-Type: application/json
 
 { 
-    "error":"control",
-    "message":"GET request failed"
+    "Error":"control",
+    "Message":"GET request failed"
 }
 ```
 **A failed request to a valid endpoint with a server error**
@@ -144,8 +145,8 @@ HTTP/1.1 500 Internal Server Error
 Content-Type: application/json
 
 { 
-    "error":"postgres",
-    "message":"Database lookup failed"
+    "Error":"postgres",
+    "Message":"Database lookup failed"
 }
 ```
 [[TOP](#TOP)]
@@ -228,6 +229,9 @@ GET /users/permissions/vms
 ```
 Response:
 ```
+HTTP/1.1 200 OK
+Content-Type: application/json
+
 ["172.72.12.1/v1.12"]
 ```
 
