@@ -29,10 +29,10 @@ These endpoints forward a request to a Docker instance. Note that:
 * The `Payload` JSON field is exactly the HTTP request body which is sent to the Docker instance.
 
 See the [Docker API](http://docs.docker.com/reference/api/docker_remote_api_v1.14/) for a full list of Docker endpoints.
-```
+```json
 GET /{HostAlias}/d/{DockerEndpoint} HTTP/1.1
 ```
-```
+```json
 POST /{HostAlias}/d/{DockerEndpoint} HTTP/1.1
 Content-Type: application/json
 
@@ -40,7 +40,7 @@ Content-Type: application/json
     "Payload": <Docker Request Body>
 }
 ```
-```
+```json
 PUT /{HostAlias}/d/{DockerEndpoint} HTTP/1.1
 Content-Type: application/json
 
@@ -48,22 +48,22 @@ Content-Type: application/json
     "Payload": <Docker Request Body>
 }
 ```
-```
+```json
 DELETE /{HostAlias}/d/{DockerEndpoint} HTTP/1.1
 ```
 ###Responses:
 The server will return one of two categories of responses:
 * Status code in the 200 range – these are success responses and return exactly the Docker response.
 * Status code in the 300-500 range – these are error responses and return a JSON error message:
-  + `error`: The source of the error. For example: `docker`, `control`, `postgres`, etc.
-  + `message`: An explanation of the error.
+  + `Error`: The source of the error. For example: `docker`, `control`, `postgres`, etc.
+  + `Message`: An explanation of the error.
 
 ###<a name="DOCKER_EXAMPLES"></a>Examples:
 
 **A successful GET request**:
 
 Request:
-```
+```json
 GET /a_valid_host/d/version HTTP/1.1
 ```
 Response:
@@ -84,7 +84,7 @@ Content-Type: application/json
 **A successful POST request**
 
 Request:
-```
+```json
 POST /a_valid_host/d/containers/create HTTP/1.1
 
 {
@@ -92,7 +92,7 @@ POST /a_valid_host/d/containers/create HTTP/1.1
 }
 ```
 Response:
-```
+```json
 HTTP/1.1 201 Created
 Content-Type: application/json
 
@@ -104,11 +104,11 @@ Content-Type: application/json
 **A failed request to an invalid Docker endpoint**
 
 Request:
-```
+```json
 GET /valid_host/d/bad_endpoint HTTP/1.1
 ```
 Response:
-```
+```json
 HTTP/1.1 404 Not Found
 Content-Type: application/json
 
@@ -120,11 +120,11 @@ Content-Type: application/json
 **A failed request to an invalid host**
 
 Request:
-```
+```json
 GET /bad_host/d/valid_endpoint HTTP/1.1
 ```
 Response:
-```
+```json
 HTTP/1.1 500 Internal Server Error
 Content-Type: application/json
 
@@ -136,11 +136,11 @@ Content-Type: application/json
 **A failed request to a valid endpoint with a server error**
 
 Request:
-```
+```json
 GET /valid_host/d/valid_endpoint HTTP/1.1
 ```
 Response:
-```
+```json
 HTTP/1.1 500 Internal Server Error
 Content-Type: application/json
 
@@ -153,7 +153,7 @@ Content-Type: application/json
 
 ##<a name="AUTH"></a>Authentication API
 ###<a name="AUTH_ENDPOINTS"></a>Exposed endpoints
-```
+```json
 POST /login HTTP/1.1
 Content-Type: application/json
 
@@ -162,13 +162,13 @@ Content-Type: application/json
     "Password":<Password>
 }
 ```
-```
+```json
 GET /logout HTTP/1.1
 ```
 ###<a name="AUTH_EXAMPLES"></a>Examples:
 
 **Successfully log into the application:**
-```
+```json
 POST /login HTTP/1.1
 
 {
@@ -177,7 +177,7 @@ POST /login HTTP/1.1
 }
 ```
 Response:
-```
+```json
 HTTP/1.1 200 OK
 Content-Type: application/json
 
@@ -186,7 +186,7 @@ true
 **Log in failure due to bad account information:**
 
 Request:
-```
+```json
 POST /login HTTP/1.1
 
 {
@@ -195,7 +195,7 @@ POST /login HTTP/1.1
 }
 ```
 Response:
-```
+```json
 HTTP/1.1 200 OK
 Content-Type: application/json
 
@@ -204,11 +204,11 @@ false
 **Log out of the application:**
 
 Request:
-```
+```json
 GET /logout HTTP/1.1
 ```
 Response:
-```
+```json
 HTTP/1.1 200 OK
 Content-Type: application/json
 ```
@@ -216,7 +216,7 @@ Content-Type: application/json
 
 ##<a name="USERS"></a>Users and Permissions
 ###<a name="USERS_ENDPOINTS"></a>Exposed endpoints
-```
+```json
 GET /users/permissions/vms
 ```
 
@@ -224,28 +224,30 @@ GET /users/permissions/vms
 **List VMs user is allowed to control (must be logged in)**
 
 Request:
-```
+```json
 GET /users/permissions/vms
 ```
 Response:
-```
+```json
 HTTP/1.1 200 OK
 Content-Type: application/json
 
 ["172.72.12.1/v1.12"]
 ```
 
+[[TOP](#TOP)]
+
 ##<a name="VM"></a>VMs
 
 ##<a name="GCE"></a>GCE
 ###<a name="GCE_ENDPOINTS"></a>Exposed endpoints
-```
+```json
 GET /plugins/gce/vms HTTP/1.1
 ```
-```
+```json
 GET /plugins/gce/vms/find HTTP/1.1
 ```
-```
+```json
 GET /plugins/gce/authorize HTTP/1.1
 ```
 
@@ -254,11 +256,11 @@ GET /plugins/gce/authorize HTTP/1.1
 **List VM instances**
 
 Request:
-```
+```json
 GET /plugins/gce/vms HTTP/1.1
 ```
 Response:
-```
+```json
 HTTP/1.1 200 OK
 Content-Type: application/json
 
@@ -274,11 +276,11 @@ Content-Type: application/json
 **Repopulate VM list**
 
 Request:
-```
+```json
 GET /plugins/gce/vms/find HTTP/1.1
 ```
 Response:
-```
+```json
 HTTP/1.1 302 Found
 Content-Type: text/html
 
@@ -288,11 +290,11 @@ Content-Type: text/html
 **Authorize new GCE VM**
 
 Request:
-```
+```json
 GET /plugins/gce/authorize HTTP/1.1
 ```
 Response:
-```
+```json
 HTTP/1.1 302 Found
 Content-Type: text/html
 
@@ -306,11 +308,11 @@ Content-Type: text/html
 **Example request and response**
 
 Request:
-```
+```json
 GET /a_valid_host/history/my_image HTTP/1.1
 ```
 Response:
-```
+```json
 HTTP/1.1 200 OK
 Content-Type: application/json
 
