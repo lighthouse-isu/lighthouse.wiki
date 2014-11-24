@@ -13,7 +13,7 @@
 3. [Users and Permissions](#USERS)
     1. [Exposed endpoints](#USERS_ENDPOINTS)
     2. [Examples](#USERS_EXAMPLES)
-4. [Providers](#VM)
+4. [Providers](#POVIDERS)
     1. [Exposed endpoints](#PROVIDER_ENDPOINTS)
     2. [Examples](#PROVIDER_EXAMPLES)
 5. [Postgres](#POSTGRES)
@@ -262,21 +262,22 @@ Content-Type: application/json
     {
         "Name": "dreamy-hoover",
         "Address": "10.240.199.178",
+        "Port": "2375",
+        "Version": "v1",
         "CanAccessDocker": true
     },
     {
         "Name": "registry-ricky",
         "Address": "10.240.224.189",
+        "Port": "2375",
+        "Version": "v1",
         "CanAccessDocker": false
     },
     {
         "Name": "sleepy-franklin",
         "Address": "10.240.138.7",
-        "CanAccessDocker": false
-    },
-    {
-        "Name": "production",
-        "Address": "10.240.178.252",
+        "Port": "2375",
+        "Version": "v1",
         "CanAccessDocker": false
     }
 ]
