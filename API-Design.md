@@ -13,10 +13,9 @@
 3. [Users and Permissions](#USERS)
     1. [Exposed endpoints](#USERS_ENDPOINTS)
     2. [Examples](#USERS_EXAMPLES)
-4. [VMs](#VM)
-    1. [GCE](#GCE)
-        1. [Exposed endpoints](#GCE_ENDPOINTS)
-        2. [Examples](#GCE_EXAMPLES)
+4. [Providers](#VM)
+    1. [Exposed endpoints](#PROVIDER_ENDPOINTS)
+    2. [Examples](#PROVIDER_EXAMPLES)
 5. [Postgres](#POSTGRES)
     1. [History](#POSTGRES_HISTORY)
 
@@ -237,68 +236,67 @@ Content-Type: application/json
 
 [[TOP](#TOP)]
 
-##<a name="VM"></a>VMs
+##<a name="POVIDERS"></a>Providers
 
-##<a name="GCE"></a>GCE
-###<a name="GCE_ENDPOINTS"></a>Exposed endpoints
+###<a name="PROVIDER_ENDPOINTS"></a>Exposed endpoints
 ```json
-GET /plugins/gce/vms HTTP/1.1
+GET /provider/vms HTTP/1.1
 ```
 ```json
-GET /plugins/gce/vms/find HTTP/1.1
-```
-```json
-GET /plugins/gce/authorize HTTP/1.1
+GET /provider/which HTTP/1.1
 ```
 
-##<a name="GCE_EXAMPLES"></a>Examples
+##<a name="PROVIDER_EXAMPLES"></a>Examples
 
 **List VM instances**
 
 Request:
 ```json
-GET /plugins/gce/vms HTTP/1.1
+GET /provider/vms HTTP/1.1
+```
+Response:
+```json
+HTTP/1.1 200 OK
+Content-Type: application/json
+[
+    {
+        "Name": "dreamy-hoover",
+        "Address": "10.240.199.178",
+        "CanAccessDocker": true
+    },
+    {
+        "Name": "registry-ricky",
+        "Address": "10.240.224.189",
+        "CanAccessDocker": false
+    },
+    {
+        "Name": "sleepy-franklin",
+        "Address": "10.240.138.7",
+        "CanAccessDocker": false
+    },
+    {
+        "Name": "production",
+        "Address": "10.240.178.252",
+        "CanAccessDocker": false
+    }
+]
+
+```
+
+**List Detected Provider**
+
+Request:
+```json
+GET /provider/which HTTP/1.1
 ```
 Response:
 ```json
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-[
-    {
-        "Name":"My Project Name",
-        "Address":"example.gce.com",
-        "CanAccessDocker":"true"
-    }
-]
+"gce"
 ```
 
-**Repopulate VM list**
-
-Request:
-```json
-GET /plugins/gce/vms/find HTTP/1.1
-```
-Response:
-```html
-HTTP/1.1 302 Found
-Content-Type: text/html
-
-<a href=”/plugins/gce/vms”>Found</a>.
-```
-
-**Authorize new GCE VM**
-
-Request:
-```json
-GET /plugins/gce/authorize HTTP/1.1
-```
-Response:
-```html
-HTTP/1.1 302 Found
-Content-Type: text/html
-
-<a href=[Google Authorization Page]>Found</a>.
 ```
 [[TOP](#TOP)]
 
