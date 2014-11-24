@@ -298,7 +298,6 @@ Content-Type: application/json
 "gce"
 ```
 
-```
 [[TOP](#TOP)]
 
 ##<a name="POSTGRES"></a>Postgres APIs
