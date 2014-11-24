@@ -11,3 +11,14 @@ Please post useful documentation/conceptual links you find here! Hopefully we ca
 
 ### JavaScript
 Obligatory talk from [Doug Crockford](http://www.youtube.com/watch?v=hQVTIJBZook) about JavaScript.
+
+### Helpful Docker commands
+
+- Destroy all stopped containers (add -f to destroy running containers as well):
+`docker rm $(docker ps -aq)`
+
+- Delete all images:
+`docker rmi $(docker images -q)`
+
+- Delete all old images:
+`docker rmi $(docker images -q | grep "<none>" | awk '{print $3}')` 
