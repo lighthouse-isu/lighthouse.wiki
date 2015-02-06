@@ -16,8 +16,6 @@
 4. [Providers](#POVIDERS)
     1. [Exposed endpoints](#PROVIDER_ENDPOINTS)
     2. [Examples](#PROVIDER_EXAMPLES)
-5. [Postgres](#POSTGRES)
-    1. [History](#POSTGRES_HISTORY)
 
 ##<a name="DOCKER"></a>Docker Control API
 ###<a name="DOCKER_ENDPOINTS"></a>Exposed endpoints
