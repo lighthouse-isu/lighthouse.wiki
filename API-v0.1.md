@@ -1,6 +1,6 @@
 #<a name="TOP"></a>Lighthouse Remote API v0.1
 
-## This is an outdated version.  The current version is [v0.2](https://github.com/lighthouse/lighthouse/wiki/API-v0.2)
+###This is an outdated version.  The current version is [v0.2](https://github.com/lighthouse/lighthouse/wiki/API-v0.2)
 
 **Note:** Prepend all endpoints with `/api/v0.1`
 
