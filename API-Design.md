@@ -299,29 +299,3 @@ Content-Type: application/json
 ```
 
 [[TOP](#TOP)]
-
-##<a name="POSTGRES"></a>Postgres APIs
-###<a name="POSTGRES_HISTORY"></a>History
-
-**Example request and response**
-
-Request:
-```json
-GET /a_valid_host/history/my_image HTTP/1.1
-```
-Response:
-```json
-HTTP/1.1 200 OK
-Content-Type: application/json
-
-{
-    "History": [
-        {
-            "CreateTime":"1414433366",
-            "Name":"MyContainer",
-            "Payload":"<Docker Create Body>"
-        }
-    ] 
-}
-```
-[[TOP](#TOP)]
