@@ -2,7 +2,7 @@
 
 **Note:** Prepend all endpoints with `/api/v0.2`
 
-All endpoints listed in [v0.1](https://github.com/lighthouse/lighthouse/wiki/API-Design) are supported in addition to the following:
+All endpoints listed in [v0.1](https://github.com/lighthouse/lighthouse/wiki/API-v0.1) are supported in addition to the following:
 
 **Contents:**
 
