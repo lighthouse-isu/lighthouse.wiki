@@ -69,19 +69,17 @@ Response:
 HTTP/1.1 200 OK
 ```
 
-**Authorize a new user to access a beacon's token**:
-
-- The Docker instance is aliased as `mydockerinstance`
-- The `user@example.com` is given access to the beacon's token
+**Attempting to authorize a user to access an unknown beacon**:
 
 Request:
 ```http
-PUT /beacons/user/mydockerinstance/user@example.com HTTP/1.1
+PUT /beacons/user/bad_docker_address/valid_user@example.com HTTP/1.1
 ```
 
 Response:
 ```http
-HTTP/1.1 200 OK
+HTTP/1.1 400 BadRequest
+databases: given key not found
 ```
 
 [[TOP](#TOP)]
