@@ -27,14 +27,6 @@ Content-Type: application/json
 ```
 
 ```http
-PUT /beacons/user/{Instance}/{Id} HTTP/1.1
-```
-
-```http
-DELETE /beacons/user/{Instance}/{Id} HTTP/1.1
-```
-
-```http
 PUT /beacons/token/{Instance} HTTP/1.1
 Content-Type: application/json
 
@@ -43,6 +35,14 @@ Content-Type: application/json
 
 ```http
 PUT /beacons/address/{Instance}/{Address} HTTP/1.1
+```
+
+```http
+GET /beacons/list HTTP/1.1
+```
+
+```http
+GET /beacons/list/{Address} HTTP/1.1
 ```
 
 ###<a name="BEACONS_EXAMPLES"></a>Examples:
@@ -82,4 +82,29 @@ HTTP/1.1 400 BadRequest
 databases: given key not found
 ```
 
+**Requesting a list of known beacons**:
+
+Request:
+```http
+GET /beacons/list HTTP/1.1
+```
+
+Response:
+```http
+HTTP/1.1 200 OK
+[ "127.0.0.1:5002" ]
+```
+
+**Requesting a list of instances connected to the beacon at `127.0.0.1:5001`**:
+
+Request:
+```http
+GET /beacons/list/127.0.0.1:5002 HTTP/1.1
+```
+
+Response:
+```http
+HTTP/1.1 200 OK
+[ "127.0.0.1:5001/v1.12" ]
+```
 [[TOP](#TOP)]
