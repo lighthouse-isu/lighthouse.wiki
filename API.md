@@ -13,7 +13,7 @@
 3. [Users and Permissions](#USERS)
     1. [Exposed endpoints](#USERS_ENDPOINTS)
     2. [Examples](#USERS_EXAMPLES)
-4. [Providers](#POVIDERS)
+4. [Providers (Deprecated)](#PROVIDERS)
     1. [Exposed endpoints](#PROVIDER_ENDPOINTS)
     2. [Examples](#PROVIDER_EXAMPLES)
 5. [Beacons](#BEACONS)
@@ -237,7 +237,7 @@ Content-Type: application/json
 
 [[TOP](#TOP)]
 
-##<a name="POVIDERS"></a>Providers
+##<a name="PROVIDERS"></a>Providers _(Deprecated)_
 
 ###<a name="PROVIDER_ENDPOINTS"></a>Exposed endpoints
 ```json
