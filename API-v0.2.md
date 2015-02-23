@@ -9,7 +9,7 @@ All endpoints listed in [v0.1](https://github.com/lighthouse/lighthouse/wiki/API
 1. [Beacons](#BEACONS)
     1. [Exposed endpoints](#BEACONS_ENDPOINTS)
     2. [Examples](#BEACONS_EXAMPLES)
-1. [Aliases](#ALIASES)
+2. [Aliases](#ALIASES)
     1. [Exposed endpoints](#ALIASES_ENDPOINTS)
     2. [Examples](#ALIASES_EXAMPLES)
 
