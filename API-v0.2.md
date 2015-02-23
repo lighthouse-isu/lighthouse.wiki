@@ -108,3 +108,44 @@ HTTP/1.1 200 OK
 [ "127.0.0.1:5001/v1.12" ]
 ```
 [[TOP](#TOP)]
+
+##<a name="ALIASES"></a>Beacons API
+###<a name="ALIASES_ENDPOINTS"></a>Exposed endpoints
+
+```http
+PUT /aliases/{Alias} HTTP/1.1
+
+"Address"
+```
+
+###<a name="ALIASES_EXAMPLES"></a>Examples:
+
+**Updating/creating a valid alias**:
+
+Request:
+```http
+PUT /aliases/boot2docker HTTP/1.1
+
+"127.0.0.1:5001/v1.12"
+```
+
+Response:
+```http
+HTTP/1.1 200 OK
+```
+
+**Updating/creating an invalid alias**:
+
+Request:
+```http
+PUT /aliases/boot2docker HTTP/1.1
+
+""
+```
+
+Response:
+```http
+HTTP/1.1 400 BadRequest
+```
+
+[[TOP](#TOP)]
