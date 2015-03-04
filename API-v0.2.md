@@ -63,6 +63,7 @@ Content-Type: application/json
 {
     "Address": "example.com/mybeacon",
     "Token": "MY_TOKEN",
+    "Alias": "MyBeacon"
     "Users": ["admin@example.com"]
 }
 ```
@@ -95,7 +96,12 @@ GET /beacons/list HTTP/1.1
 Response:
 ```http
 HTTP/1.1 200 OK
-[ "127.0.0.1:5002" ]
+[ 
+    {
+        "Alias" : "MyBeacon", 
+        "Address" : "127.0.0.1:5002
+    }
+]
 ```
 
 **Requesting a list of instances connected to the beacon at `127.0.0.1:5001`**:
@@ -108,7 +114,15 @@ GET /beacons/list/127.0.0.1:5002 HTTP/1.1
 Response:
 ```http
 HTTP/1.1 200 OK
-[ "127.0.0.1:5001/v1.12" ]
+[
+    {
+        "Alias" : "MyBeacon.boot2docker",
+        "InstanceAddress" : "127.0.0.1:5001/v1.12",
+        "Name" : "boot2docker",
+        "CanAccessDocker" : true,
+        "BeaconAddress" : "127.0.0.1:5002"
+    }
+]
 ```
 [[TOP](#TOP)]
 
