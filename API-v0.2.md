@@ -6,12 +6,23 @@ All endpoints listed in [v0.1](https://github.com/lighthouse/lighthouse/wiki/API
 
 **Contents:**
 
-1. [Beacons](#BEACONS)
+1. [Docker Control](#DOCKER)
+    1. [Container creation](#CONTAINER_CREATION)
+2. [Beacons](#BEACONS)
     1. [Exposed endpoints](#BEACONS_ENDPOINTS)
     2. [Examples](#BEACONS_EXAMPLES)
-2. [Aliases](#ALIASES)
+3. [Aliases](#ALIASES)
     1. [Exposed endpoints](#ALIASES_ENDPOINTS)
     2. [Examples](#ALIASES_EXAMPLES)
+
+##<a name="DOCKER"></a>Docker Control API
+###<a name="CONTAINER_CREATION"></a>Container Creation:
+The docker API specifies an optional ***name*** query parameter for the `container/create` endpoint. Lighthouse requires this query parameter to be present in order to provide some future functionality.
+
+That is, a container create call must be of the form
+```json
+GET /{HostAlias}/d/container/create?name={Name} HTTP/1.1
+```
 
 ##<a name="BEACONS"></a>Beacons API
 ###<a name="BEACONS_ENDPOINTS"></a>Exposed endpoints
