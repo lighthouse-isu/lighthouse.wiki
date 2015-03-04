@@ -6,7 +6,8 @@
 
 1. [Docker Control](#DOCKER)
     1. [Exposed endpoints](#DOCKER_ENDPOINTS)
-    2. [Examples](#DOCKER_EXAMPLES)
+    2. [Container creation](#CONTAINER_CREATION)
+    3. [Examples](#DOCKER_EXAMPLES)
 2. [Authentication](#AUTH)
     1. [Exposed endpoints](#AUTH_ENDPOINTS)
     2. [Examples](#AUTH_EXAMPLES)
@@ -60,6 +61,14 @@ The server will return one of two categories of responses:
 * Status code in the 300-500 range – these are error responses and return a JSON error message:
   + `Error`: The source of the error. For example: `docker`, `control`, `postgres`, etc.
   + `Message`: An explanation of the error.
+
+###<a name="CONTAINER_CREATION"></a>Container Creation:
+The docker API specifies an optional ***name*** query parameter for the `container/create` endpoint. Lighthouse requires this query parameter to be present in order to provide some future functionality.
+
+That is, a container create call must be of the form
+```json
+GET /{HostAlias}/d/container/create?name={Name} HTTP/1.1
+```
 
 ###<a name="DOCKER_EXAMPLES"></a>Examples:
 
