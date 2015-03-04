@@ -63,7 +63,7 @@ Content-Type: application/json
 {
     "Address": "example.com/mybeacon",
     "Token": "MY_TOKEN",
-    "Alias": "MyBeacon"
+    "Alias": "MyBeacon",
     "Users": ["admin@example.com"]
 }
 ```
