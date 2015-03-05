@@ -21,7 +21,7 @@ The docker API specifies an optional ***name*** query parameter for the `contain
 
 That is, a container create call must be of the form
 ```json
-GET /{HostAlias}/d/container/create?name={Name} HTTP/1.1
+GET /d/{HostAlias}/container/create?name={Name} HTTP/1.1
 ```
 
 ##<a name="BEACONS"></a>Beacons API
