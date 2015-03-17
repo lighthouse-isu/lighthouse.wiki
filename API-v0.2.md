@@ -135,7 +135,7 @@ HTTP/1.1 200 OK
 ```
 [[TOP](#TOP)]
 
-##<a name="ALIASES"></a>Beacons API
+##<a name="ALIASES"></a>Aliases API
 ###<a name="ALIASES_ENDPOINTS"></a>Exposed endpoints
 
 ```http
