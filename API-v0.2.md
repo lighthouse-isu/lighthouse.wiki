@@ -48,10 +48,6 @@ Content-Type: application/json
 ```
 
 ```http
-PUT /beacons/address/{Instance}/{Address} HTTP/1.1
-```
-
-```http
 GET /beacons/list HTTP/1.1
 ```
 
@@ -74,8 +70,7 @@ Content-Type: application/json
 {
     "Address": "example.com/mybeacon",
     "Token": "MY_TOKEN",
-    "Alias": "MyBeacon",
-    "Users": ["admin@example.com"]
+    "Alias": "MyBeacon"
 }
 ```
 
@@ -177,3 +172,151 @@ HTTP/1.1 400 BadRequest
 ```
 
 [[TOP](#TOP)]
+
+##<a name="USERS"></a>Users API
+###<a name="USERS_ENDPOINTS"></a>Exposed endpoints
+
+```http
+GET /users/list HTTP/1.1
+```
+
+```http
+GET /users/{Email} HTTP/1.1
+```
+
+```http
+PUT /users/{Email} HTTP/1.1
+Content-Type: application/json
+
+{
+    "AuthLevel" : 42,
+    "Password" : "updated password",
+    "Beacons" : {
+        "127.0.0.1:5002" : 2,
+        "192.168.1.100" : -1
+    }
+}
+```
+
+**Note** all fields in the previous endpoint are optional.
+
+```http
+POST /users/create HTTP/1.1
+Content-Type: application/json
+
+{
+    "Email" : "newuser@gmail.com",
+    "Password" : "N3w P@$$w0rd!!!"
+}
+```
+
+**NOTE:** An explanation of AuthLevels
+There are 2 kinds of AuthLevels associated with all users:
+  1. User AuthLevel - this allows a user to see or modify other users
+  2. Resource AuthLevel - this allows a user to see or modify resources (like beacons)
+
+User AuthLevels are unbounded in size. A user me see and modify another iff their AuthLevel is strictly greater than the other user.  A user may always view and modify themselves.
+
+Resource AuthLevels are a scale of 0 - 2:
+* 0 - can access the resource (e.g. get a beacon token)
+* 1 - can modify a resource (e.g. change token, add/remove users)
+* 2 - owner of resource (same as level 1, but only other owners may modify you)
+
+A resource AuthLevel of -1 may also be specified in which case the user is removed from the resource.
+
+In order to prevent users from giving themselves or other arbitrarily high AuthLevels, a user is only permitted to set AuthLevel <= their own AuthLevel (for both user and resource AuthLevels).
+
+[[TOP](#TOP)]
+
+###<a name="USERS_EXAMPLES"></a>Examples:
+
+Unless otherwise noted, assume users "admin", "manager", and "employee" exist with AuthLevels 2, 1, 0 respectively and the request is made by "manager".
+
+**List all users:**
+
+**Request:**
+```http
+GET /users/list HTTP/1.1
+```
+
+**Response**
+```http
+HTTP/1.1 200 OK
+["manager", "employee"]
+```
+
+**Get user information:**
+
+**Request:**
+```http
+GET /users/employee HTTP/1.1
+```
+
+**Response**
+```http
+HTTP/1.1 200 OK
+{
+    "AuthLevel" : 0,
+    "Permissions" : {
+        "Beacons" : { }
+    }
+}
+```
+
+**Get user information:**
+
+**Request:**
+```http
+GET /users/admin HTTP/1.1
+```
+
+**Response**
+```http
+HTTP/1.1 404 NotFound
+```
+
+**Update a user:**
+
+**Request**
+
+**Note** after the request is made, "employee" has AuthLevel 1, Password "updated password", ownership of the beacon at "127.0.0.1:5002", and revoked permissions for the beacon at "129.168.1.100".
+
+```http
+PUT /users/employee HTTP/1.1
+Content-Type: application/json
+
+{
+    "AuthLevel" : 1,
+    "Password" : "updated password",
+    "Beacons" : {
+        "127.0.0.1:5002" : 2,
+        "192.168.1.100" : -1
+    }
+}
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+```
+
+**Create a new user**
+
+**Request**
+
+```http
+POST /users/create HTTP/1.1
+Content-Type: application/json
+
+{
+    "Email" : "intern",
+    "Password" : "lol what is real life"
+}
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+```
