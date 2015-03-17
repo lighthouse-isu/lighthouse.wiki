@@ -226,91 +226,162 @@ Content-Type: application/json
 ```
 [[TOP](#TOP)]
 
-##<a name="USERS"></a>Users and Permissions
+##<a name="USERS"></a>Users API
 ###<a name="USERS_ENDPOINTS"></a>Exposed endpoints
-```json
-GET /users/permissions/vms
+
+```http
+GET /users/list HTTP/1.1
 ```
 
-###<a name="USERS_EXAMPLES"></a>Examples
-**List VMs user is allowed to control (must be logged in)**
-
-Request:
-```json
-GET /users/permissions/vms HTTP/1.1
+```http
+GET /users/{Email} HTTP/1.1
 ```
-Response:
-```json
-HTTP/1.1 200 OK
+
+```http
+PUT /users/{Email} HTTP/1.1
 Content-Type: application/json
 
-["172.72.12.1/v1.12"]
+{
+    "AuthLevel" : 42,
+    "Password" : "updated password",
+    "Beacons" : {
+        "127.0.0.1:5002" : 2,
+        "192.168.1.100" : -1
+    }
+}
 ```
+
+**Note** all fields in the previous endpoint are optional.
+
+```http
+POST /users/create HTTP/1.1
+Content-Type: application/json
+
+{
+    "Email" : "newuser@gmail.com",
+    "Password" : "N3w P@$$w0rd!!!"
+}
+```
+
+**An explanation of AuthLevels**
+
+There are 2 kinds of AuthLevels associated with all users:
+  1. User AuthLevel - this allows a user to see or modify other users
+  2. Resource AuthLevel - this allows a user to see or modify resources (like beacons)
+
+User AuthLevels are unbounded in size. A user me see and modify another iff their AuthLevel is strictly greater than the other user.  A user may always view and modify themselves.
+
+Resource AuthLevels are a scale of 0 - 2:
+* 0 - can access the resource (e.g. get a beacon token)
+* 1 - can modify a resource (e.g. change token, add/remove users)
+* 2 - owner of resource (same as level 1, but only other owners may modify you)
+
+A resource AuthLevel of -1 may also be specified in which case the user is removed from the resource.
+
+In order to prevent users from giving themselves or other arbitrarily high AuthLevels, a user is only permitted to set AuthLevel <= their own AuthLevel (for both user and resource AuthLevels).
 
 [[TOP](#TOP)]
 
-##<a name="PROVIDERS"></a>Providers _(Deprecated)_
+###<a name="USERS_EXAMPLES"></a>Examples:
 
-###<a name="PROVIDER_ENDPOINTS"></a>Exposed endpoints
-```json
-GET /provider/vms HTTP/1.1
+Unless otherwise noted, assume users "admin", "manager", and "employee" exist with AuthLevels 2, 1, 0 respectively and the request is made by "manager".
+
+**List all users:**
+
+Request
+```http
+GET /users/list HTTP/1.1
 ```
-```json
-GET /provider/which HTTP/1.1
-```
 
-##<a name="PROVIDER_EXAMPLES"></a>Examples
+Response
 
-**List VM instances**
-
-Request:
-```json
-GET /provider/vms HTTP/1.1
-```
-Response:
-```json
+```http
 HTTP/1.1 200 OK
-Content-Type: application/json
-[
-    {
-        "Name": "dreamy-hoover",
-        "Address": "10.240.199.178",
-        "Port": "2375",
-        "Version": "v1",
-        "CanAccessDocker": true
-    },
-    {
-        "Name": "registry-ricky",
-        "Address": "10.240.224.189",
-        "Port": "2375",
-        "Version": "v1",
-        "CanAccessDocker": false
-    },
-    {
-        "Name": "sleepy-franklin",
-        "Address": "10.240.138.7",
-        "Port": "2375",
-        "Version": "v1",
-        "CanAccessDocker": false
+["manager", "employee"]
+```
+
+**Get user information:**
+
+Request
+
+```http
+GET /users/employee HTTP/1.1
+```
+
+Response
+
+```http
+HTTP/1.1 200 OK
+{
+    "AuthLevel" : 0,
+    "Permissions" : {
+        "Beacons" : { }
     }
-]
-
+}
 ```
 
-**List Detected Provider**
+**Get user information:**
 
-Request:
-```json
-GET /provider/which HTTP/1.1
+Request
+
+```http
+GET /users/admin HTTP/1.1
 ```
-Response:
-```json
-HTTP/1.1 200 OK
+
+Response
+```http
+HTTP/1.1 404 NotFound
+```
+
+**Update a user:**
+
+Request
+
+After the request is made "employee" has 
+ * AuthLevel 1
+ * Password "updated password"
+ * Ownership of the beacon at "127.0.0.1:5002"
+ * Revoked permissions for the beacon at "129.168.1.100"
+
+```http
+PUT /users/employee HTTP/1.1
 Content-Type: application/json
 
-"gce"
+{
+    "AuthLevel" : 1,
+    "Password" : "updated password",
+    "Beacons" : {
+        "127.0.0.1:5002" : 2,
+        "192.168.1.100" : -1
+    }
+}
 ```
 
+Response
+
+```http
+HTTP/1.1 200 OK
+```
+
+**Create a new user**
+
+Request
+
+```http
+POST /users/create HTTP/1.1
+Content-Type: application/json
+
+{
+    "Email" : "intern",
+    "Password" : "lol what is real life"
+}
+```
+
+Response
+
+```http
+HTTP/1.1 200 OK
+```
 [[TOP](#TOP)]
 
 ##<a name="BEACONS"></a>Beacons API
@@ -324,8 +395,7 @@ Content-Type: application/json
 
 {
     "Address": "<Beacon address>",
-    "Token": "<Beacon token>",
-    "Users": ["email1@example.com", "..."]
+    "Token": "<Beacon token>"
 }
 ```
 
@@ -334,10 +404,6 @@ PUT /beacons/token/{Instance} HTTP/1.1
 Content-Type: application/json
 
 "<Beacon Token>"
-```
-
-```http
-PUT /beacons/address/{Instance}/{Address} HTTP/1.1
 ```
 
 ```http
@@ -362,8 +428,7 @@ Content-Type: application/json
 
 {
     "Address": "example.com/mybeacon",
-    "Token": "MY_TOKEN",
-    "Users": ["admin@example.com"]
+    "Token": "MY_TOKEN"
 }
 ```
 
