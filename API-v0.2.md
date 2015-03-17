@@ -14,6 +14,9 @@ All endpoints listed in [v0.1](https://github.com/lighthouse/lighthouse/wiki/API
 3. [Aliases](#ALIASES)
     1. [Exposed endpoints](#ALIASES_ENDPOINTS)
     2. [Examples](#ALIASES_EXAMPLES)
+4. [Users](#USERS)
+    1. [Exposed endpoints](#USERS_ENDPOINTS)
+    2. [Examples](#USERS_EXAMPLES)
 
 ##<a name="DOCKER"></a>Docker Control API
 ###<a name="CONTAINER_CREATION"></a>Container Creation:
@@ -234,12 +237,13 @@ Unless otherwise noted, assume users "admin", "manager", and "employee" exist wi
 
 **List all users:**
 
-**Request:**
+Request
 ```http
 GET /users/list HTTP/1.1
 ```
 
-**Response**
+Response
+
 ```http
 HTTP/1.1 200 OK
 ["manager", "employee"]
@@ -247,12 +251,14 @@ HTTP/1.1 200 OK
 
 **Get user information:**
 
-**Request:**
+Request
+
 ```http
 GET /users/employee HTTP/1.1
 ```
 
-**Response**
+Response
+
 ```http
 HTTP/1.1 200 OK
 {
@@ -265,21 +271,26 @@ HTTP/1.1 200 OK
 
 **Get user information:**
 
-**Request:**
+Request
+
 ```http
 GET /users/admin HTTP/1.1
 ```
 
-**Response**
+Response
 ```http
 HTTP/1.1 404 NotFound
 ```
 
 **Update a user:**
 
-**Request**
+Request
 
-**Note** after the request is made, "employee" has AuthLevel 1, Password "updated password", ownership of the beacon at "127.0.0.1:5002", and revoked permissions for the beacon at "129.168.1.100".
+After the request is made "employee" has 
+ * AuthLevel 1
+ * Password "updated password"
+ * Ownership of the beacon at "127.0.0.1:5002"
+ * Revoked permissions for the beacon at "129.168.1.100"
 
 ```http
 PUT /users/employee HTTP/1.1
@@ -295,7 +306,7 @@ Content-Type: application/json
 }
 ```
 
-**Response**
+Response
 
 ```http
 HTTP/1.1 200 OK
@@ -303,7 +314,7 @@ HTTP/1.1 200 OK
 
 **Create a new user**
 
-**Request**
+Request
 
 ```http
 POST /users/create HTTP/1.1
@@ -315,8 +326,9 @@ Content-Type: application/json
 }
 ```
 
-**Response**
+Response
 
 ```http
 HTTP/1.1 200 OK
 ```
+[[TOP](#TOP)]
