@@ -213,7 +213,8 @@ Content-Type: application/json
 }
 ```
 
-**NOTE:** An explanation of AuthLevels
+**An explanation of AuthLevels**
+
 There are 2 kinds of AuthLevels associated with all users:
   1. User AuthLevel - this allows a user to see or modify other users
   2. Resource AuthLevel - this allows a user to see or modify resources (like beacons)
