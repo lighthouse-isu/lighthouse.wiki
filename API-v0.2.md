@@ -38,8 +38,7 @@ Content-Type: application/json
 
 {
     "Address": "<Beacon address>",
-    "Token": "<Beacon token>",
-    "Users": ["email1@example.com", "..."]
+    "Token": "<Beacon token>"
 }
 ```
 
