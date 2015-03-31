@@ -1,5 +1,3 @@
-## Application Endpoints
-
 **Note** ApplicationIds used in endpoints can be either names or Ids.  Application names are enforced to be unique.
 
 ### Create a new application
