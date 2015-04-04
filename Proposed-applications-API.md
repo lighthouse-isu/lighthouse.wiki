@@ -25,13 +25,13 @@ POST /applications/create?Start=<Boolean>&ForcePull=<Boolean>
 **Note** the semantics are following [docker container start](https://docs.docker.com/reference/api/docker_remote_api_v1.14/#start-a-container)
 
 ```http
-POST /applications/<ApplicationId>/start
+POST /applications/start/<ApplicationId>
 ```
 
 ### Stop an application
 
 ```http
-POST /applications/<ApplicationId>/stop
+POST /application/stops/<ApplicationId>
 ```
 
 ### Update an application
