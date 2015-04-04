@@ -25,13 +25,13 @@ POST /applications/create?Start=<Boolean>&ForcePull=<Boolean>
 **Note** the semantics are following [docker container start](https://docs.docker.com/reference/api/docker_remote_api_v1.14/#start-a-container)
 
 ```http
-POST /applications/start/<ApplicationId>
+POST /applications/start/<Id>
 ```
 
 ### Stop an application
 
 ```http
-POST /application/stops/<ApplicationId>
+POST /application/stops/<Id>
 ```
 
 ### Update an application
@@ -45,7 +45,7 @@ POST /application/stops/<ApplicationId>
  - Otherwise if "Command" is not given, running containers will not be stopped (unless they are removed from the application of course)
 
 ```http
-PUT /applications/<ApplicationId>?Restart=<Boolean>
+PUT /applications/<Id>?Restart=<Boolean>
 
 {
     "Command" : { "... Docker command fields ..." },
@@ -61,7 +61,7 @@ PUT /applications/<ApplicationId>?Restart=<Boolean>
  - The default value of "Target" is -1
 
 ```http
-POST /applications/<ApplicationId>/revert?Target=<DeploymentId>&ForcePull=<Boolean>
+POST /applications/<Id>/revert?Target=<DeploymentId>&ForcePull=<Boolean>
 ```
 
 ## List applications
@@ -94,7 +94,7 @@ Example response
  - Both "Count" and "After" may be used in one request
 
 ```http
-GET /applications/<ApplicationId>?Count=<Integer>&After=<Date>
+GET /applications/<Id>?Count=<Integer>&After=<Date>
 ```
 
 Example response
