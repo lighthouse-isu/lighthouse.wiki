@@ -8,7 +8,7 @@
  - If "ForcePull" is set, instances will be instructed to pull images before running.  Otherwise the endpoint will return an error if an instance is missing an image
 
 ```http
-POST /applications/create?Start=<Boolean>&ForcePull=<Boolean>
+POST /applications/create?start=<Boolean>&forcePull=<Boolean>
 
 {
     "Name" : "MyNewApplication",
@@ -45,7 +45,7 @@ POST /application/stops/<Id>
  - Otherwise if "Command" is not given, running containers will not be stopped (unless they are removed from the application of course)
 
 ```http
-PUT /applications/<Id>?Restart=<Boolean>
+PUT /applications/<Id>?restart=<Boolean>
 
 {
     "Command" : { "... Docker command fields ..." },
@@ -61,7 +61,7 @@ PUT /applications/<Id>?Restart=<Boolean>
  - The default value of "Target" is -1
 
 ```http
-POST /applications/<Id>/revert?Target=<DeploymentId>&ForcePull=<Boolean>
+POST /applications/<Id>/revert?target=<DeploymentId>&forcePull=<Boolean>
 ```
 
 ## List applications
@@ -94,7 +94,7 @@ Example response
  - Both "Count" and "After" may be used in one request
 
 ```http
-GET /applications/<Id>?Count=<Integer>&After=<Date>
+GET /applications/list/<Id>?count=<Integer>&after=<Date>
 ```
 
 Example response
