@@ -28,11 +28,25 @@ POST /applications/create?start=<Boolean>&forcePull=<Boolean>
 POST /applications/start/<Id>
 ```
 
+**Return Codes**
+ - `200`: Request processed, check stream for errors
+ - `304`: Application already running
+ - `403`: Current user is not authorized to edit application
+ - `404`: Unknown application
+ - `500`: Server error
+
 ### Stop an application
 
 ```http
 POST /application/stops/<Id>
 ```
+
+**Return Codes**
+ - `200`: Request processed, check stream for errors
+ - `304`: Application already stopped
+ - `403`: Current user is not authorized to edit application
+ - `404`: Unknown application
+ - `500`: Server error
 
 ### Update an application
 **Result**
@@ -49,10 +63,17 @@ PUT /applications/<Id>?restart=<Boolean>
 
 {
     "Command" : { "... Docker command fields ..." },
-    "NewInstances" : [ "localbeacon.instance3" ],
-    "RemoveInstances" : [ "localbeacon.instance1" ],
+    "Add" : [ "localbeacon.instance3" ],
+    "Remove" : [ "localbeacon.instance1" ]
 }
 ```
+
+**Return Codes**
+ - `200`: Request processed, check stream for errors
+ - `204`: Success, no deployment initiated
+ - `403`: Current user is not authorized to edit application
+ - `404`: Unknown application
+ - `500`: Server error
 
 ## Revert an application
 **Note**
@@ -64,11 +85,22 @@ PUT /applications/<Id>?restart=<Boolean>
 POST /applications/<Id>/revert?target=<DeploymentId>&forcePull=<Boolean>
 ```
 
+**Return Codes**
+ - `200`: Request processed, check stream for errors
+ - `400`: If target >= 0, target deployment is not associated with application.  Otherwise not enough deployments to perform a rollback.
+ - `403`: Current user is not authorized to edit application
+ - `404`: Unknown application or target
+ - `500`: Server error
+
 ## List applications
 
 ```http
 GET /applications/list
 ```
+
+**Return Codes**
+ - `200`: Success
+ - `500`: Server error
 
 Example response
 **Note** 
@@ -96,6 +128,11 @@ Example response
 ```http
 GET /applications/list/<Id>?count=<Integer>&after=<Date>
 ```
+
+**Return Codes**
+ - `200`: Success
+ - `404`: Unknown application
+ - `500`: Server error
 
 Example response
 **Note** 
