@@ -21,6 +21,11 @@ POST /applications/create?start=<Boolean>&forcePull=<Boolean>
 }
 ```
 
+**Return Codes**
+ - `200`: Request processed, check stream for errors
+ - `400`: Missing or invalid parameter
+ - `500`: Server error
+
 ### Start an application
 **Note** the semantics are following [docker container start](https://docs.docker.com/reference/api/docker_remote_api_v1.14/#start-a-container)
 
@@ -87,7 +92,7 @@ POST /applications/<Id>/revert?target=<DeploymentId>&forcePull=<Boolean>
 
 **Return Codes**
  - `200`: Request processed, check stream for errors
- - `400`: If target >= 0, target deployment is not associated with application.  Otherwise not enough deployments to perform a rollback.
+ - `400`: If `target >= 0`, target deployment is not associated with application.  Otherwise not enough deployments to perform a rollback.
  - `403`: Current user is not authorized to edit application
  - `404`: Unknown application or target
  - `500`: Server error
@@ -119,6 +124,7 @@ Example response
 ```
 
 ## Get application deployment history
+
 **Note**
  - "Count" or fewer deployments are returned
  - Deployments occurring on or after "After" are returned
@@ -135,6 +141,7 @@ GET /applications/list/<Id>?count=<Integer>&after=<Date>
  - `500`: Server error
 
 Example response
+
 **Note** 
  - "Id" refers to the DeploymentId, not the ApplicationId - these Ids may be used in reverts
  - These will likely come in a sorted order (either earliest or latest first, again depending on the database)
