@@ -124,9 +124,6 @@ Example response
 
 ## Get application deployment history
 
-**Note**
- - "Count" or fewer deployments are returned
-
 ```http
 GET /applications/list/<Id>?count=<Integer>
 ```
@@ -139,7 +136,8 @@ GET /applications/list/<Id>?count=<Integer>
 Example response
 
 **Note** 
- - "Id" refers to the DeploymentId, not the ApplicationId - these Ids may be used in reverts
+ - "Count" or fewer deployments are returned
+ - "Id" refers to the `DeploymentId`, not the `ApplicationId` - these Ids may be used in reverts
  - These will likely come in a sorted order (either earliest or latest first, again depending on the database)
 
 ```http
