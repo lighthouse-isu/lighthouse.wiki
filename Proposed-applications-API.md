@@ -117,7 +117,6 @@ Example response
     {
         "Id" : 42,
         "Creator" : "admin@gmail.com",
-        "Active" : true,
         "Date" : "03/14/15 9:26:53 PM"
     }
 ]
