@@ -64,7 +64,7 @@ POST /application/stops/<Id>
  - Otherwise if "Command" is not given, running containers will not be stopped (unless they are removed from the application of course)
 
 ```http
-PUT /applications/<Id>?restart=<Boolean>
+PUT /applications/update/<Id>?restart=<Boolean>
 
 {
     "Command" : { "... Docker command fields ..." },
