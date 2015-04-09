@@ -151,12 +151,14 @@ Example response
     {
         "Id" : 42,
         "Creator" : "admin@gmail.com",
-        "Date" : "03/14/15 9:26:53 PM"
+        "Date" : "03/14/15 9:26:53 PM",
+        "Image" : "product:v1"
     },
     {
         "Id" : 41,
         "Creator" : "user@gmail.com",
-        "Date" : "01/04/14 2:01:25 PM"
+        "Date" : "01/04/14 2:01:25 PM",
+        "Image" : "product:v2"
     }
 ]
 ```
