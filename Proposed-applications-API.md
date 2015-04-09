@@ -35,7 +35,6 @@ POST /applications/start/<Id>
 
 **Return Codes**
  - `200`: Request processed, check stream for errors
- - `304`: Application already running
  - `403`: Current user is not authorized to edit application
  - `404`: Unknown application
  - `500`: Server error
@@ -48,7 +47,6 @@ POST /application/stops/<Id>
 
 **Return Codes**
  - `200`: Request processed, check stream for errors
- - `304`: Application already stopped
  - `403`: Current user is not authorized to edit application
  - `404`: Unknown application
  - `500`: Server error
