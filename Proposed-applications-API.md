@@ -126,12 +126,9 @@ Example response
 
 **Note**
  - "Count" or fewer deployments are returned
- - Deployments occurring on or after "After" are returned
- - If neither are given, all deployments are returned
- - Both "Count" and "After" may be used in one request
 
 ```http
-GET /applications/list/<Id>?count=<Integer>&after=<Date>
+GET /applications/list/<Id>?count=<Integer>
 ```
 
 **Return Codes**
