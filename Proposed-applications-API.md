@@ -1,5 +1,36 @@
 **Note** ApplicationIds used in endpoints can be either names or Ids.  Application names are enforced to be unique.
 
+### About Streams
+All endpoints marked with `[STREAM]` may return streams of the following form.  In all cases, if the returned status code is 200, a stream is returned. Otherwise an error of the standard form is returned.
+
+#### Update Object
+```json
+{
+    Status   ("OK", "Warning", "Error", "Starting", "Complete")
+    Message  ("", "<Warning Reason>, "<Endpoint>", ...)
+    Code
+    Instance ("myInstance.com:5000/v1.12")
+    Item     (0 to [Total - 1])
+    Total
+}
+```
+
+ * Warnings are not considered fatal to the request, the request will complete normally unless an Error is seen.
+ * If an Error appears in the stream, its cause can be found by looking at the message:
+  - If Message is `""`, the error was from Docker.  The Code field will give Docker's status.
+  - Otherwise the error was from Lighthouse and is explained by the text in the field.
+ * Item's are appended to the stream when they complete, they may not be in numerical order.
+
+#### Stream example
+```json
+{"Status":"Starting", "Message":"containers/my_app", "Code":0, "Instance":"", "Item":0, "Total":4}
+{"Status":"OK", "Message":"", "Code":404, "Instance":"instance0.com", "Item":0, "Total":4}
+{"Status":"Warning", "Message":"No such container", "Code":404, "Instance":"instance2.com", "Item":2, "Total":4}
+{"Status":"Error", "Message":"", "Code":400, "Instance":"instance1.com", "Item":1, "Total":4}
+{"Status":"Error", "Message":"host unreachable", "Code":500, "Instance":"instance3.com", "Item":3, "Total":4}
+{"Status":"Complete", "Message":"containers/my_app", "Code":0, "Instance":"", "Item":4, "Total":4}
+```
+
 ### Create a new application
 **Result**
  - The application "MyNewApplication" is created
