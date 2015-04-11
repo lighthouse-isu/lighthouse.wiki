@@ -31,7 +31,7 @@ All endpoints marked with `[STREAM]` may return streams of the following form.  
 {"Status":"Complete", "Message":"containers/my_app", "Code":0, "Instance":"", "Item":4, "Total":4}
 ```
 
-### Create a new application
+### Create a new application [STREAM]
 **Result**
  - The application "MyNewApplication" is created
  - The current user is given ownership of the application (permissions can be modified using `/users` endpoints)
@@ -57,7 +57,7 @@ POST /applications/create?start=<Boolean>&forcePull=<Boolean>
  - `400`: Missing or invalid parameter
  - `500`: Server error
 
-### Start an application
+### Start an application [STREAM]
 **Note** the semantics are following [docker container start](https://docs.docker.com/reference/api/docker_remote_api_v1.14/#start-a-container)
 
 ```http
@@ -70,7 +70,7 @@ POST /applications/start/<Id>
  - `404`: Unknown application
  - `500`: Server error
 
-### Stop an application
+### Stop an application [STREAM]
 
 ```http
 POST /application/stops/<Id>
@@ -82,7 +82,7 @@ POST /application/stops/<Id>
  - `404`: Unknown application
  - `500`: Server error
 
-### Update an application
+### Update an application [STREAM]
 **Result**
  - "localbeacon.instance3" is added to the application and "localbeacon.instance1" is removed
  - All existing containers of the application are removed and recreated
@@ -93,7 +93,7 @@ POST /application/stops/<Id>
  - Otherwise if "Command" is not given, running containers will not be stopped (unless they are removed from the application of course)
 
 ```http
-PUT /applications/update/<Id>?restart=<Boolean>
+PUT /applications/update/<Id>?restart=<Boolean> [STREAM]
 
 {
     "Command" : { "... Docker command fields ..." },
