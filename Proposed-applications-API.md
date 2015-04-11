@@ -4,7 +4,7 @@
 All endpoints marked with `[STREAM]` may return streams of the following form.  In all cases, if the returned status code is 200, a stream is returned. Otherwise an error of the standard form is returned.
 
 #### Update Object
-```json
+```
 {
     Status   ("OK", "Warning", "Error", "Starting", "Complete")
     Message  ("", "<Warning Reason>, "<Endpoint>", ...)
