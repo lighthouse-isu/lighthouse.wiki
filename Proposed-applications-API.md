@@ -10,7 +10,7 @@ All endpoints marked with `[STREAM]` may return streams of the following form.  
     Message  ("", "<Warning Reason>, "<Endpoint>", ...)
     Code
     Instance ("myInstance.com:5000/v1.12")
-    Item     (0 to [Total - 1])
+    Item     (0 to Total)
     Total
 }
 ```
