@@ -62,7 +62,6 @@ POST /applications/create?start=<Boolean>&forcePull=<Boolean>
  - `500`: Server error
 
 ### Start an application [STREAM]
-**Note** the semantics are following [docker container start](https://docs.docker.com/reference/api/docker_remote_api_v1.14/#start-a-container)
 
 ```http
 POST /applications/start/<Id>
