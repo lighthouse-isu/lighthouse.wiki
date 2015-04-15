@@ -327,7 +327,7 @@ HTTP/1.1 200 OK
 ##<a name="APPLICATIONS"></a>Applications API
 ###<a name="APPLICATIONS_ENDPOINTS"></a>Exposed endpoints
 
-For a more in-depth explanation as well as examples, please see the [Applications API page](https://github.com/lighthouse/lighthouse/wiki/Applications-API)
+For a more in-depth explanation as well as examples, please see the [full applications documentation].(https://github.com/lighthouse/lighthouse/wiki/Applications-API)
 
 ```http
 POST /applications/create?start=<Boolean>&forcePull=<Boolean>
