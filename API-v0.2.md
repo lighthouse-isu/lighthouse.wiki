@@ -6,26 +6,17 @@ All endpoints listed in [v0.1](https://github.com/lighthouse/lighthouse/wiki/API
 
 **Contents:**
 
-1. [Docker Control](#DOCKER)
-    1. [Container creation](#CONTAINER_CREATION)
-2. [Beacons](#BEACONS)
+1. [Beacons](#BEACONS)
     1. [Exposed endpoints](#BEACONS_ENDPOINTS)
     2. [Examples](#BEACONS_EXAMPLES)
-3. [Aliases](#ALIASES)
+2. [Aliases](#ALIASES)
     1. [Exposed endpoints](#ALIASES_ENDPOINTS)
     2. [Examples](#ALIASES_EXAMPLES)
-4. [Users](#USERS)
+3. [Users](#USERS)
     1. [Exposed endpoints](#USERS_ENDPOINTS)
     2. [Examples](#USERS_EXAMPLES)
-
-##<a name="DOCKER"></a>Docker Control API
-###<a name="CONTAINER_CREATION"></a>Container Creation:
-The docker API specifies an optional ***name*** query parameter for the `container/create` endpoint. Lighthouse requires this query parameter to be present in order to provide some future functionality.
-
-That is, a container create call must be of the form
-```json
-GET /d/{HostAlias}/container/create?name={Name} HTTP/1.1
-```
+4. [Applications](#APPLICATIONS)
+    1. [Exposed endpoints](#APPLICATIONS_ENDPOINTS)
 
 ##<a name="BEACONS"></a>Beacons API
 ###<a name="BEACONS_ENDPOINTS"></a>Exposed endpoints
@@ -331,4 +322,51 @@ Response
 ```http
 HTTP/1.1 200 OK
 ```
+[[TOP](#TOP)]
+
+##<a name="APPLICATIONS"></a>Applications API
+###<a name="APPLICATIONS_ENDPOINTS"></a>Exposed endpoints
+
+For a more in-depth explanation as well as examples, please see the [Applications API page](https://github.com/lighthouse/lighthouse/wiki/Applications-API)
+
+```http
+POST /applications/create?start=<Boolean>&forcePull=<Boolean>
+
+{
+    "Name" : "MyNewApplication",
+    "Command" : { "... Docker command fields ..." },
+    "Instances" : [
+        "instance1.org",
+        "instance2.com",
+        "192.168.1.100:5000"
+    ]
+}
+```
+
+```http
+POST /applications/start/<Id>
+```
+
+```http
+POST /applications/stop/<Id>
+```
+
+```http
+PUT /applications/update/<Id>?restart=<Boolean> [STREAM]
+
+{
+    "Command" : { "... Docker command fields ..." },
+    "Add" : [ "instance3.org" ],
+    "Remove" : [ "instance1.com" ]
+}
+```
+
+```http
+GET /applications/list
+```
+
+```http
+GET /applications/list/<Id>?count=<Integer>
+```
+
 [[TOP](#TOP)]
