@@ -49,8 +49,8 @@ POST /applications/create?start=<Boolean>&forcePull=<Boolean>
     "Name" : "MyNewApplication",
     "Command" : { "... Docker command fields ..." },
     "Instances" : [
-        "localbeacon.instance1",
-        "localbeacon.instance2",
+        "instance1.org",
+        "instance2.com",
         "192.168.1.100:5000"
     ]
 }
@@ -101,8 +101,8 @@ PUT /applications/update/<Id>?restart=<Boolean> [STREAM]
 
 {
     "Command" : { "... Docker command fields ..." },
-    "Add" : [ "localbeacon.instance3" ],
-    "Remove" : [ "localbeacon.instance1" ]
+    "Add" : [ "instance3.org" ],
+    "Remove" : [ "instance1.com" ]
 }
 ```
 
