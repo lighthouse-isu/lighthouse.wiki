@@ -7,6 +7,8 @@ All endpoints marked with `[STREAM]` may return streams of the following form.  
 ```
 {
     Status   ("OK", "Warning", "Error", "Starting", "Complete")
+    Method   ("GET", "POST", "PUT", "DELETE")
+    Endpoint ("containers/create", ...)
     Message  ("", "<Warning Reason>, "<Endpoint>", ...)
     Code
     Instance ("myInstance.com:5000/v1.12")
@@ -20,15 +22,17 @@ All endpoints marked with `[STREAM]` may return streams of the following form.  
   - If Message is `""`, the error was from Docker.  The Code field will give Docker's status.
   - Otherwise the error was from Lighthouse and is explained by the text in the field.
  * Item's are appended to the stream when they complete, they may not be in numerical order.
+ * The last entry of any stream will have `Status: Finalized`.  This update will always appear (even if no other updates appear) and the stream should not be considered complete until it is received.
 
 #### Stream example
 ```json
-{"Status":"Starting", "Message":"containers/my_app", "Code":0, "Instance":"", "Item":0, "Total":4}
-{"Status":"OK", "Message":"", "Code":404, "Instance":"instance0.com", "Item":0, "Total":4}
-{"Status":"Warning", "Message":"No such container", "Code":404, "Instance":"instance2.com", "Item":2, "Total":4}
-{"Status":"Error", "Message":"", "Code":400, "Instance":"instance1.com", "Item":1, "Total":4}
-{"Status":"Error", "Message":"host unreachable", "Code":500, "Instance":"instance3.com", "Item":3, "Total":4}
-{"Status":"Complete", "Message":"containers/my_app", "Code":0, "Instance":"", "Item":4, "Total":4}
+{"Status":"Starting", "Method":"DELETE", "Endpoint":"containers/my_app", "Message":"Deleting old container", "Code":0, "Instance":"", "Item":0, "Total":4}
+{"Status":"OK", "Method":"DELETE", "Endpoint":"containers/my_app", "Message":"", "Code":404, "Instance":"instance0.com", "Item":0, "Total":4}
+{"Status":"Warning", "Method":"DELETE", "Endpoint":"containers/my_app", "Message":"No such container", "Code":404, "Instance":"instance2.com", "Item":2, "Total":4}
+{"Status":"Error", "Method":"DELETE", "Endpoint":"containers/my_app", "Message":"", "Code":400, "Instance":"instance1.com", "Item":1, "Total":4}
+{"Status":"Error", "Method":"DELETE", "Endpoint":"containers/my_app", "Message":"host unreachable", "Code":500, "Instance":"instance3.com", "Item":3, "Total":4}
+{"Status":"Complete", "Method":"DELETE", "Endpoint":"containers/my_app", "Message":"Deleting old container", "Code":0, "Instance":"", "Item":4, "Total":4}
+{"Status":"Finalized", "Method":"", "Endpoint":"", "Message":"", "Code":0, "Instance":"", "Item":0, "Total":0
 ```
 
 ### Create a new application [STREAM]
