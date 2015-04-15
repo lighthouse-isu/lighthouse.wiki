@@ -88,7 +88,7 @@ POST /application/stops/<Id>
 
 ### Update an application [STREAM]
 **Result**
- - "localbeacon.instance3" is added to the application and "localbeacon.instance1" is removed
+ - "instance3.org" is added to the application and "instance1.com" is removed
  - All existing containers of the application are removed and recreated
  - The application resumes its original state (stopped or started)
 
