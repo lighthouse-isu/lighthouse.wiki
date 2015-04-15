@@ -35,10 +35,10 @@ These endpoints forward a request to a Docker instance. Note that:
 
 See the [Docker API](http://docs.docker.com/reference/api/docker_remote_api_v1.14/) for a full list of Docker endpoints.
 ```json
-GET /{HostAlias}/d/{DockerEndpoint} HTTP/1.1
+GET /<HostAlias>/d/<DockerEndpoint> HTTP/1.1
 ```
 ```json
-POST /{HostAlias}/d/{DockerEndpoint} HTTP/1.1
+POST /<HostAlias>/d/<DockerEndpoint> HTTP/1.1
 Content-Type: application/json
 
 {
@@ -46,7 +46,7 @@ Content-Type: application/json
 }
 ```
 ```json
-PUT /{HostAlias}/d/{DockerEndpoint} HTTP/1.1
+PUT /<HostAlias>/d/<DockerEndpoint> HTTP/1.1
 Content-Type: application/json
 
 {
@@ -54,7 +54,7 @@ Content-Type: application/json
 }
 ```
 ```json
-DELETE /{HostAlias}/d/{DockerEndpoint} HTTP/1.1
+DELETE /<HostAlias>/d/<DockerEndpoint> HTTP/1.1
 ```
 ###Responses:
 The server will return one of two categories of responses:
