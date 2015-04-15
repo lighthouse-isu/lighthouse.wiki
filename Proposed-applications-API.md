@@ -1,4 +1,4 @@
-**Note** ApplicationIds used in endpoints can be either names or Ids.  Application names are enforced to be unique.
+**Note** `ApplicationId`s used in endpoints can be either names or Ids.  Application names are enforced to be unique.
 
 ### About Streams
 All endpoints marked with `[STREAM]` may return streams of the following form.  In all cases, if the returned status code is 200, a stream is returned. Otherwise an error of the standard form is returned.
@@ -6,7 +6,7 @@ All endpoints marked with `[STREAM]` may return streams of the following form.  
 #### Update Object
 ```
 {
-    Status   ("OK", "Warning", "Error", "Starting", "Complete")
+    Status   ("OK", "Warning", "Error", "Starting", "Complete", "Finalized")
     Method   ("GET", "POST", "PUT", "DELETE")
     Endpoint ("containers/create", ...)
     Message  ("", "<Warning Reason>, "<Endpoint>", ...)
