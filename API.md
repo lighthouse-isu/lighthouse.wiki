@@ -22,6 +22,8 @@
 6. [Aliases](#ALIASES)
     1. [Exposed endpoints](#ALIASES_ENDPOINTS)
     2. [Examples](#ALIASES_EXAMPLES)
+6. [Applications](#APPLICATIONS)
+    1. [Exposed endpoints](#APPLICATIONS_ENDPOINTS)
 
 ##<a name="DOCKER"></a>Docker Control API
 ###<a name="DOCKER_ENDPOINTS"></a>Exposed endpoints
@@ -505,6 +507,53 @@ PUT /aliases/boot2docker HTTP/1.1
 Response:
 ```http
 HTTP/1.1 400 BadRequest
+```
+
+[[TOP](#TOP)]
+
+##<a name="APPLICATIONS"></a>Applications API
+###<a name="APPLICATIONS_ENDPOINTS"></a>Exposed endpoints
+
+For a more in-depth explanation as well as examples, please see the [full applications documentation](https://github.com/lighthouse/lighthouse/wiki/Applications-API).
+
+```http
+POST /applications/create?start=<Boolean>&forcePull=<Boolean>
+
+{
+    "Name" : "MyNewApplication",
+    "Command" : { "... Docker command fields ..." },
+    "Instances" : [
+        "instance1.org",
+        "instance2.com",
+        "192.168.1.100:5000"
+    ]
+}
+```
+
+```http
+POST /applications/start/<Id>
+```
+
+```http
+POST /applications/stop/<Id>
+```
+
+```http
+PUT /applications/update/<Id>?restart=<Boolean> [STREAM]
+
+{
+    "Command" : { "... Docker command fields ..." },
+    "Add" : [ "instance3.org" ],
+    "Remove" : [ "instance1.com" ]
+}
+```
+
+```http
+GET /applications/list
+```
+
+```http
+GET /applications/list/<Id>?count=<Integer>
 ```
 
 [[TOP](#TOP)]
