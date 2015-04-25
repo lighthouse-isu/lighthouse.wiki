@@ -147,9 +147,12 @@ Example response
 ```http
 [
     {
-        "Id" : 42,
-        "Creator" : "admin@gmail.com",
-        "Date" : "03/14/15 9:26:53 PM"
+        "Id": 1,
+        "CurrentDeployment": 1,
+        "Name": "myApplication",
+        "Instances": [
+            "127.0.0.1:5001/v1.12"
+        ]
     }
 ]
 ```
