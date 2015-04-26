@@ -545,6 +545,7 @@ PUT /applications/update/<Id>?restart=<Boolean> [STREAM]
 }
 ```
 
+
 ```http
 GET /applications/list
 ```
