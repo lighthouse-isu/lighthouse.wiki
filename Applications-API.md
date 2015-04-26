@@ -119,7 +119,7 @@ PUT /applications/update/<Id>?restart=<Boolean> [STREAM]
  - The default value of "Target" is -1
 
 ```http
-POST /applications/revert/<Id>?target=<DeploymentId>&forcePull=<Boolean>
+PUT /applications/revert/<Id>?target=<DeploymentId>&forcePull=<Boolean>
 ```
 
 **Return Codes**
