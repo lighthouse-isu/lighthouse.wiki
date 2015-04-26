@@ -76,7 +76,7 @@ POST /applications/start/<Id>
 ### Stop an application [STREAM]
 
 ```http
-POST /application/stops/<Id>
+POST /application/stop/<Id>
 ```
 
 **Return Codes**
