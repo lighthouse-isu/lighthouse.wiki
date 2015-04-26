@@ -528,6 +528,10 @@ POST /applications/create?start=<Boolean>&forcePull=<Boolean>
 ```
 
 ```http
+POST /applications/revert/<Id>?target=<DeploymentId>&forcePull=<Boolean>
+```
+
+```http
 POST /applications/start/<Id>
 ```
 
